@@ -5,7 +5,8 @@ description: >-
   em NVR Hikvision ou em qualquer gravador — diagnóstico em camadas (alimentação/PoE → rede →
   portas e serviços → stream RTSP puro → integração no VMS/NVR → comando PTZ), conduzido passo
   a passo junto com quem está em campo. Use sempre que aparecer speed dome, PTZ, dome, Digifort,
-  NVR, DVR, Hikvision, Intelbras, Dahua, ONVIF, RTSP, SADP, PoE, ou quando alguém disser que uma
+  NVR, DVR, Hikvision, Intelbras, Dahua, ONVIF, RTSP, SADP, PoE, fibra óptica, conversor de
+  mídia, GBIC/SFP, ou quando alguém disser que uma
   câmera está offline, sumiu, caiu, não aparece no gravador, não dá imagem, ficou preta, não
   conecta, não autentica ou não movimenta / não aceita comando de movimento — mesmo que a pessoa
   nunca use a palavra "troubleshooting" e só descreva o sintoma.
@@ -59,7 +60,9 @@ responde a ping. Um degrau só é dado como aprovado depois de confirmado por te
 suposição da pessoa.
 
 1. **Alimentação e física** — a dome energiza e faz o self-test (gira pan/tilt) ao ligar?
-   LED de link no switch? Cabo, conector, caixa de passagem, distância.
+   LED de link no switch? Cabo, conector, caixa de passagem, distância. **Pergunte se há fibra
+   ou conversor de mídia no caminho**: se houver, o enlace vira o suspeito principal e o degrau
+   muda de forma — leia `references/fibra.md` antes de continuar.
 2. **Rede (L3)** — ping estável, `arp -a`, descoberta pelo SADP. Conflito de IP, sub-rede
    ou VLAN errada, gateway.
 3. **Portas e serviços** — a interface web da câmera abre? Portas 80 (HTTP/ONVIF/ISAPI),
@@ -106,6 +109,10 @@ com emenda oxidada ou senha bloqueada.
 Estas concentram a maioria dos casos reais. O catálogo completo indexado por sintoma está em
 `references/causas.md`.
 
+- **Enlace de fibra ou conversor de mídia.** Quando existe, é o ponto único de falha
+  compartilhado por todos os consumidores — e a explicação mais provável para uma dome que cai
+  no VMS e no gravador ao mesmo tempo. Também é o que **elimina** a investigação de PoE do
+  switch, porque conversor comum não transporta PoE. Ver `references/fibra.md`.
 - **PoE insuficiente.** Speed dome exige bem mais que uma bullet fixa — muitas pedem
   802.3bt/Hi-PoE. Numa porta 802.3af ela pode dar link, abrir a web e cair quando o motor
   gira ou o IR acende.
@@ -138,6 +145,9 @@ Leia sob demanda, conforme o degrau em que o caso está:
 
 - `references/camadas.md` — procedimentos e comandos exatos de cada degrau da escada
   (ping, arp, teste de porta, SADP, URLs RTSP por fabricante, teste de MTU).
+- `references/fibra.md` — fibra óptica e conversor de mídia no caminho: o que a topologia
+  elimina, segmentação em três trechos e teste de bypass, leitura dos LEDs e a armadilha do
+  LFP, orçamento de distância por velocidade, atenuação, duplex e alimentação local.
 - `references/hikvision.md` — NVR Hikvision: rede interna das portas PoE, plug-and-play,
   ativação e SADP, usuário ONVIF, portas, reset.
 - `references/digifort.md` — integração no Digifort: escolha de driver, portas,
