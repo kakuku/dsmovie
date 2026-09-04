@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "cftv-marketplace",
+  "version": "1.0.0",
+  "description": "Plugins de engenharia de campo: CFTV IP, redes e fibra óptica",
+  "owner": {
+    "name": "lucasmelo91",
+    "email": "lucasmelo91@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "cftv-redes-fibra",
+      "source": "./plugins/cftv-redes-fibra",
+      "description": "Diagnóstico, projeto e encerramento documentado de CFTV IP, redes e fibra óptica em atendimento presencial de campo.",
+      "version": "1.0.0",
+      "category": "field-service"
+    }
+  ]
+}

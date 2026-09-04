@@ -1,0 +1,23 @@
+{
+  "name": "cftv-redes-fibra",
+  "description": "Diagnóstico, projeto e encerramento documentado de CFTV IP, redes e fibra óptica em atendimento presencial de campo. Hikvision, Dahua, Vivotek, Digifort, PoE, VLAN, Ubiquiti airMAX e OTDR.",
+  "version": "1.0.0",
+  "author": {
+    "name": "lucasmelo91",
+    "email": "lucasmelo91@gmail.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "cftv",
+    "video-surveillance",
+    "networking",
+    "fiber-optics",
+    "otdr",
+    "poe",
+    "hikvision",
+    "dahua",
+    "digifort",
+    "ubiquiti",
+    "field-service"
+  ]
+}
